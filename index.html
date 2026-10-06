@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>89 tombes, des histoires</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: #f2e6cc;
+      color: #171513;
+      line-height: 1.5;
+    }
+
+    /* ===== HEADER ===== */
+
+    header {
+      min-height: 92vh;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(170,35,32,.15) 0 3px, transparent 4px),
+        radial-gradient(circle at 80% 70%, rgba(170,35,32,.12) 0 2px, transparent 3px),
+        #efe1c3;
+      background-size: 18px 18px, 25px 25px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 50px 25px;
+      border-bottom: 8px solid #a51e22;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border: 5px solid #171513;
+      border-radius: 50%;
+      right: -180px;
+      top: -180px;
+      opacity: .15;
+    }
+
+    .hero {
+      max-width: 1050px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .small-title {
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      color: #a51e22;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      text-transform: uppercase;
+      font-size: clamp(55px, 10vw, 120px);
+      line-height: .82;
+      max-width: 900px;
+      letter-spacing: -2px;
+    }
+
+    .red {
+      color: #a51e22;
+    }
+
+    .hero-subtitle {
+      max-width: 650px;
+      font-size: 21px;
+      margin-top: 35px;
+    }
+
+    .hero-button {
+      display: inline-block;
+      margin-top: 35px;
+      background: #a51e22;
+      color: #fff4df;
+      padding: 16px 25px;
+      text-decoration: none;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      text-transform: uppercase;
+      border: 3px solid #171513;
+      box-shadow: 7px 7px 0 #171513;
+      transition: .2s;
+    }
+
+    .hero-button:hover {
+      transform: translate(4px,4px);
+      box-shadow: 3px 3px 0 #171513;
+    }
+
+    /* ===== SECTIONS ===== */
+
+    section {
+      max-width: 1150px;
+      margin: auto;
+      padding: 90px 25px;
+    }
+
+    .section-title {
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      text-transform: uppercase;
+      font-size: clamp(42px, 7vw, 75px);
+      line-height: .9;
+      margin-bottom: 20px;
+    }
+
+    .intro {
+      max-width: 720px;
+      font-size: 19px;
+      margin-bottom: 45px;
+    }
+
+    /* ===== FACTS ===== */
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .fact {
+      background: #171513;
+      color: #f2e6cc;
+      padding: 30px;
+      border: 4px solid #a51e22;
+      transform: rotate(-1deg);
+    }
+
+    .fact:nth-child(even) {
+      transform: rotate(1deg);
+    }
+
+    .fact-number {
+      font-family: Impact, sans-serif;
+      font-size: 55px;
+      color: #e33a34;
+    }
+
+    .fact strong {
+      font-family: Arial, sans-serif;
+      text-transform: uppercase;
+    }
+
+    /* ===== CEMETERY ===== */
+
+    #cimetiere {
+      background: #d9c8a5;
+      max-width: none;
+    }
+
+    .cemetery-inner {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 30px 0;
+    }
+
+    .filter {
+      cursor: pointer;
+      border: 2px solid #171513;
+      background: #f2e6cc;
+      padding: 10px 15px;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+    }
+
+    .filter.active,
+    .filter:hover {
+      background: #a51e22;
+      color: white;
+    }
+
+    .graves {
+      display: grid;
+      grid-template-columns: repeat(auto-fill,minmax(145px,1fr));
+      gap: 13px;
+      margin-top: 35px;
+    }
+
+    .grave {
+      min-height: 125px;
+      background: #efe1c3;
+      border: 3px solid #171513;
+      padding: 13px;
+      cursor: pointer;
+      transition: .2s;
+      position: relative;
+    }
+
+    .grave:hover {
+      transform: translateY(-6px) rotate(-1deg);
+      background: #fff4df;
+    }
+
+    .grave::before {
+      content: "✦";
+      color: #a51e22;
+      font-size: 24px;
+    }
+
+    .grave-number {
+      font-family: Impact, sans-serif;
+      font-size: 28px;
+      color: #a51e22;
+    }
+
+    .grave-name {
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .grave-country {
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+
+    /* ===== PROFILE ===== */
+
+    .profile {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.72);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .profile.show {
+      display: flex;
+    }
+
+    .profile-card {
+      max-width: 700px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #f2e6cc;
+      border: 5px solid #171513;
+      box-shadow: 12px 12px 0 #a51e22;
+      padding: 35px;
+      position: relative;
+    }
+
+    .close {
+      position: absolute;
+      right: 15px;
+      top: 10px;
+      font-size: 35px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+    }
+
+    .profile-number {
+      font-family: Impact, sans-serif;
+      font-size: 20px;
+      color: #a51e22;
+    }
+
+    .profile-card h2 {
+      font-family: Impact, sans-serif;
+      font-size: 50px;
+      text-transform: uppercase;
+      line-height: .95;
+      margin: 10px 0 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #171513;
+      color: #f2e6cc;
+      padding: 6px 10px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .profile-card p {
+      margin: 12px 0;
+    }
+
+    .source {
+      border-top: 2px solid #a51e22;
+      margin-top: 25px;
+      padding-top: 15px;
+      font-size: 13px;
+    }
+
+    /* ===== PARCOURS ===== */
+
+    .journey {
+      margin-top: 45px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      align-items: center;
+    }
+
+    .step {
+      flex: 1;
+      min-width: 150px;
+      padding: 25px 15px;
+      background: #171513;
+      color: #f2e6cc;
+      border-right: 4px solid #a51e22;
+      position: relative;
+    }
+
+    .step strong {
+      color: #e33a34;
+      font-family: Arial, sans-serif;
+      text-transform: uppercase;
+    }
+
+    /* ===== MEMORY ===== */
+
+    .timeline {
+      border-left: 5px solid #a51e22;
+      margin: 50px 0 0 15px;
+      padding-left: 30px;
+    }
+
+    .event {
+      margin-bottom: 35px;
+      position: relative;
+    }
+
+    .event::before {
+      content: "";
+      position: absolute;
+      left: -42px;
+      top: 5px;
+      width: 18px;
+      height: 18px;
+      background: #a51e22;
+      border: 3px solid #171513;
+      border-radius: 50%;
+    }
+
+    .year {
+      font-family: Impact, sans-serif;
+      font-size: 30px;
+      color: #a51e22;
+    }
+
+    /* ===== FOOTER ===== */
+
+    footer {
+      background: #171513;
+      color: #f2e6cc;
+      text-align: center;
+      padding: 45px 20px;
+    }
+
+    footer strong {
+      color: #e33a34;
+    }
+
+    @media(max-width:600px) {
+      h1 {
+        font-size: 58px;
+      }
+
+      .hero-subtitle {
+        font-size: 17px;
+      }
+
+      .profile-card h2 {
+        font-size: 38px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="hero">
+    <div class="small-title">Cerdon · Ain · 1940–1945</div>
+
+    <h1>
+      89 tombes.<br>
+      <span class="red">Des histoires.</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Ils venaient d'ailleurs. Ils ont vécu, combattu ou sont morts dans l'Ain.
+      Découvrez les personnes inhumées au mémorial des maquis de Cerdon.
+    </p>
+
+    <a class="hero-button" href="#cimetiere">
+      Explorer le cimetière →
+    </a>
+  </div>
+</header>
+
+
+<section>
+  <div class="section-title">Le mémorial<br><span class="red">de Cerdon</span></div>
+
+  <p class="intro">
+    Au Val d'Enfer, le cimetière des maquis de l'Ain rassemble 89 tombes.
+    Parmi les personnes identifiées figurent des résistants et des victimes
+    venus de plusieurs pays et régions du monde.
+  </p>
+
+  <div class="facts">
+
+    <div class="fact">
+      <div class="fact-number">89</div>
+      <strong>tombes</strong>
+    </div>
+
+    <div class="fact">
+      <div class="fact-number">36</div>
+      <strong>personnes inconnues</strong>
+    </div>
+
+    <div class="fact">
+      <div class="fact-number">17</div>
+      <strong>personnes étrangères identifiées selon le Musée de la Résistance</strong>
+    </div>
+
+    <div class="fact">
+      <div class="fact-number">1956</div>
+      <strong>inauguration du cimetière par Charles de Gaulle</strong>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="cimetiere">
+
+  <div class="cemetery-inner">
+
+    <div class="section-title">
+      Les tombes<br><span class="red">qui racontent</span>
+    </div>
+
+    <p class="intro">
+      Clique sur une tombe pour découvrir ce que nous savons de la personne
+      qui y repose.
+    </p>
+
+    <div class="filters">
+      <button class="filter active" onclick="filterGraves('all',this)">Tous</button>
+      <button class="filter" onclick="filterGraves('Espagne',this)">🇪🇸 Espagne</button>
+      <button class="filter" onclick="filterGraves('Italie',this)">🇮🇹 Italie</button>
+      <button class="filter" onclick="filterGraves('Pologne',this)">🇵🇱 Pologne</button>
+      <button class="filter" onclick="filterGraves('Russie',this)">🇷🇺 Russie</button>
+      <button class="filter" onclick="filterGraves('Afrique du Nord',this)">Afrique du Nord</button>
+    </div>
+
+    <div class="graves" id="graves"></div>
+
+  </div>
+</section>
+
+
+<section>
+
+  <div class="section-title">
+    Un parcours<br><span class="red">dans l'histoire</span>
+  </div>
+
+  <p class="intro">
+    Pour comprendre ces destins, il faut parfois remonter bien avant leur
+    arrivée dans l'Ain : guerre civile espagnole, exil, camps, engagement
+    dans la Résistance…
+  </p>
+
+  <div class="journey">
+
+    <div class="step">
+      <strong>01</strong><br>
+      Avant la guerre
+    </div>
+
+    <div class="step">
+      <strong>02</strong><br>
+      Exil et arrivée en France
+    </div>
+
+    <div class="step">
+      <strong>03</strong><br>
+      L'Ain
+    </div>
+
+    <div class="step">
+      <strong>04</strong><br>
+      Résistance
+    </div>
+
+    <div class="step">
+      <strong>05</strong><br>
+      1944
+    </div>
+
+  </div>
+
+</section>
+
+
+<section>
+
+  <div class="section-title">
+    Construire<br><span class="red">la mémoire</span>
+  </div>
+
+  <p class="intro">
+    L'histoire du cimetière ne s'arrête pas à 1944. Le lieu lui-même raconte
+    comment la mémoire de la Résistance s'est construite après la guerre.
+  </p>
+
+  <div class="timeline">
+
+    <div class="event">
+      <div class="year">1945</div>
+      Décision de créer un monument départemental aux maquis de l'Ain.
+    </div>
+
+    <div class="event">
+      <div class="year">1949</div>
+      Première pierre du monument.
+    </div>
+
+    <div class="event">
+      <div class="year">1951</div>
+      Inauguration du monument.
+    </div>
+
+    <div class="event">
+      <div class="year">1954</div>
+      Inhumation d'un maquisard inconnu au pied du monument.
+    </div>
+
+    <div class="event">
+      <div class="year">1956</div>
+      Inauguration du cimetière des maquisards en présence du général de Gaulle.
+    </div>
+
+    <div class="event">
+      <div class="year">1965</div>
+      Le monument est transféré au Département de l'Ain.
+    </div>
+
+  </div>
+
+</section>
+
+
+<footer>
+
+  <p><strong>89 TOMBES, DES HISTOIRES</strong></p>
+
+  <p>
+    Projet réalisé dans le cadre du CNRD 2026–2027
+  </p>
+
+  <p>
+    Thème : « Les étrangers dans la Résistance (1940–1945) »
+  </p>
+
+</footer>
+
+
+<!-- FENÊTRE DES BIOGRAPHIES -->
+
+<div class="profile" id="profile">
+
+  <div class="profile-card">
+
+    <div class="close" onclick="closeProfile()">×</div>
+
+    <div class="profile-number" id="profileNumber"></div>
+
+    <h2 id="profileName"></h2>
+
+    <div class="badge" id="profileBadge"></div>
+
+    <p id="profileText"></p>
+
+    <p>
+      <strong>Date indiquée :</strong>
+      <span id="profileDate"></span>
+    </p>
+
+    <p>
+      <strong>Nationalité / origine :</strong>
+      <span id="profileCountry"></span>
+    </p>
+
+    <div class="source">
+      <strong>Sources :</strong><br>
+      Liste des inhumés du cimetière des maquis de l'Ain ;
+      Musée de la Résistance en ligne ;
+      Archives et bases mémorielles consultées.
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+
+const people = [
+
+  {
+    grave: 42,
+    name: "Pierre Krzyzkowsky",
+    country: "Pologne",
+    date: "30 juin 1944*",
+    badge: "Résistant",
+    text: "Pierre Krzyzkowsky, âgé de 17 ans, est présenté dans des sources comme un jeune engagé dans le maquis. Il est mort dans les combats de juin 1944 dans le secteur de Fort-l'Écluse.",
+  },
+
+  {
+    grave: 49,
+    name: "Céleste Trevison",
+    country: "Italie",
+    date: "8 avril 1944",
+    badge: "Résistant",
+    text: "Né en 1907 à Limana, en Italie, Céleste Trevison s'engage du côté républicain pendant la guerre civile espagnole. Après la chute de la Catalogne, il passe en France et est interné. Il rejoint ensuite la Résistance dans l'Ain et meurt en avril 1944.",
+  },
+
+  {
+    grave: 50,
+    name: "Hermenegilde Martin-Paton",
+    country: "Espagne",
+    date: "10 avril 1944*",
+    badge: "Parcours à documenter",
+    text: "Hermenegilde Martin-Paton figure parmi les personnes identifiées comme espagnoles dans le décompte du Musée de la Résistance en ligne. Les sources accessibles donnent encore peu d'informations biographiques.",
+  },
+
+  {
+    grave: 58,
+    name: "Manuel Palamino",
+    country: "Espagne",
+    date: "12 février 1944",
+    badge: "Parcours à documenter",
+    text: "Manuel Palamino, également relevé sous le nom de Villalba Palamino Manuel, figure parmi les Espagnols inhumés à Cerdon. Les sources mémorielles indiquent son décès à Seyssel en février 1944.",
+  },
+
+  {
+    grave: 59,
+    name: "Vittoriano Sanchez",
+    country: "Espagne",
+    date: "8 mars 1944",
+    badge: "Résistant",
+    text: "Républicain espagnol réfugié en France, Vittoriano Sanchez vit dans l'Ain et travaille comme bûcheron. Il rejoint l'Armée secrète dans le secteur de Bellegarde. Le 8 mars 1944, il participe à une opération liée à la récupération d'armes parachutées. Le groupe est attaqué à Billiat et plusieurs résistants sont tués.",
+  },
+
+  {
+    grave: 60,
+    name: "Miguel Saez-Sanchez",
+    country: "Espagne",
+    date: "10 avril 1944",
+    badge: "Parcours à documenter",
+    text: "Miguel Saez-Sanchez fait partie des Espagnols identifiés parmi les personnes inhumées à Cerdon. Les sources disponibles permettent actuellement d'établir son identité et sa date de décès, mais son parcours reste à approfondir.",
+  },
+
+  {
+    grave: 61,
+    name: "José Canovas-Larios",
+    country: "Espagne",
+    date: "20 juin 1944",
+    badge: "Parcours à documenter",
+    text: "José Canovas-Larios est identifié comme Espagnol dans le décompte du mémorial. Il est mort le 20 juin 1944. Les sources actuellement disponibles donnent encore peu d'éléments sur son parcours.",
+  },
+
+  {
+    grave: 62,
+    name: "Jean (Juan) Espinoza-Sayago",
+    country: "Espagne",
+    date: "15 juin 1944",
+    badge: "Parcours à documenter",
+    text: "Jean, ou Juan, Espinoza-Sayago figure parmi les Espagnols identifiés au cimetière. Son nom apparaît avec des variantes dans les bases mémorielles.",
+  },
+
+  {
+    grave: 68,
+    name: "Félix Righetti",
+    country: "Italie",
+    date: "14 juillet 1944",
+    badge: "Parcours à documenter",
+    text: "Félix Righetti fait partie des Italiens identifiés parmi les personnes inhumées à Cerdon. Les sources accessibles permettent actuellement de confirmer son identité et sa date de décès.",
+  },
+
+  {
+    grave: 71,
+    name: "Louis Krzyzkowski",
+    country: "Pologne",
+    date: "29 juin 1944",
+    badge: "Victime de persécution",
+    text: "Louis Krzyzkowski est né à Poznań. Il est exécuté à Rillieux le 29 juin 1944 avec plusieurs hommes juifs. Les sources indiquent qu'il ne semble pas avoir eu d'activité résistante. Son cas rappelle qu'une tombe du mémorial ne correspond pas nécessairement à un résistant.",
+  },
+
+  {
+    grave: 72,
+    name: "Ivan Tchernov",
+    country: "Russie",
+    date: "14 juin 1944",
+    badge: "Résistant",
+    text: "Ivan Tchernov, né en Russie en 1919, meurt le 14 juin 1944 lors d'une attaque contre un train blindé au Moulin des Ponts. En 1968, le cosmonaute soviétique Guerman Titov vient se recueillir sur sa tombe à Cerdon.",
+  },
+
+  {
+    grave: 74,
+    name: "Abdallah-Ben-Mohammed",
+    country: "Afrique du Nord",
+    date: "1 septembre 1944",
+    badge: "Catégorie à questionner",
+    text: "Abdallah-Ben-Mohammed figure parmi les cinq personnes classées comme Nord-Africaines dans les sources du mémorial. Pour le CNRD, leur statut doit être étudié avec précision plutôt que de les qualifier automatiquement d'« étrangers ».",
+  },
+
+  {
+    grave: 75,
+    name: "Ben Mouloud Ben Barbache",
+    country: "Afrique du Nord",
+    date: "6 juillet 1944",
+    badge: "Catégorie à questionner",
+    text: "Ben Mouloud Ben Barbache figure parmi les personnes classées comme Nord-Africaines dans les sources du mémorial. Son parcours individuel reste à documenter.",
+  },
+
+  {
+    grave: 76,
+    name: "Khalifa Ben Mohamed Ben Larbi",
+    country: "Afrique du Nord",
+    date: "6 juillet 1944",
+    badge: "Catégorie à questionner",
+    text: "Khalifa Ben Mohamed Ben Larbi figure parmi les personnes classées comme Nord-Africaines dans les sources du mémorial. Son parcours individuel reste à documenter.",
+  },
+
+  {
+    grave: 77,
+    name: "Souli Ammar Ben Belkacem",
+    country: "Afrique du Nord",
+    date: "6 juillet 1944",
+    badge: "Catégorie à questionner",
+    text: "Souli Ammar Ben Belkacem figure parmi les personnes classées comme Nord-Africaines dans les sources du mémorial. Son parcours individuel reste à documenter.",
+  },
+
+  {
+    grave: 78,
+    name: "Ali Bensaidi",
+    country: "Afrique du Nord",
+    date: "1 septembre 1944",
+    badge: "Catégorie à questionner",
+    text: "Ali Bensaidi figure parmi les personnes classées comme Nord-Africaines dans les sources du mémorial. Son parcours individuel reste à documenter.",
+  },
+
+  {
+    grave: 82,
+    name: "Miguel Ramos",
+    country: "Espagne",
+    date: "1 septembre 1944",
+    badge: "Parcours à documenter",
+    text: "Miguel Ramos est identifié comme Espagnol parmi les personnes inhumées à Cerdon. Les sources mémorielles indiquent son décès dans l'Ain le 1er septembre 1944.",
+  }
+
+];
+
+const gravesContainer = document.getElementById("graves");
+
+function displayGraves(country = "all") {
+
+  gravesContainer.innerHTML = "";
+
+  people
+    .filter(person => country === "all" || person.country === country)
+    .forEach(person => {
+
+      const grave = document.createElement("div");
+
+      grave.className = "grave";
+
+      grave.innerHTML = `
+        <div class="grave-number">${person.grave}</div>
+        <div class="grave-name">${person.name}</div>
+        <div class="grave-country">${person.country}</div>
+      `;
+
+      grave.onclick = () => openProfile(person);
+
+      gravesContainer.appendChild(grave);
+
+    });
+}
+
+function filterGraves(country, button) {
+
+  document.querySelectorAll(".filter")
+    .forEach(btn => btn.classList.remove("active"));
+
+  button.classList.add("active");
+
+  displayGraves(country);
+}
+
+function openProfile(person) {
+
+  document.getElementById("profileNumber").textContent =
+    "TOMBE N° " + person.grave;
+
+  document.getElementById("profileName").textContent =
+    person.name;
+
+  document.getElementById("profileBadge").textContent =
+    person.badge;
+
+  document.getElementById("profileText").textContent =
+    person.text;
+
+  document.getElementById("profileDate").textContent =
+    person.date;
+
+  document.getElementById("profileCountry").textContent =
+    person.country;
+
+  document.getElementById("profile").classList.add("show");
+}
+
+function closeProfile() {
+  document.getElementById("profile").classList.remove("show");
+}
+
+document.getElementById("profile").addEventListener("click", function(e) {
+  if(e.target === this) {
+    closeProfile();
+  }
+});
+
+displayGraves();
+
+</script>
+
+</body>
+</html>
