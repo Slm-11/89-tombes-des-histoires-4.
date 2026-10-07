@@ -1,368 +1,49 @@
-89 tombes • des histoires
-Cimetière
-Étrangers
-Parcours
-Mémoire
-CERDON — VAL D'ENFER — AIN
-89 tombes.
-Des histoires.
-Au Val d'Enfer, 89 maquisards reposent dans un même lieu. Parmi eux, des personnes venues d'ailleurs. Ce site leur redonne une place, un parcours et une histoire.
+# Objectif
+Crée un site web interactif en français (avec bascule EN) nommé « Cerdon – Les tombes qui racontent » : un mémorial numérique du cimetière militaire de Cerdon (Ain) présentant 89 tombes de résistants de différentes nationalités. Le rendu doit reproduire fidèlement la direction artistique des deux maquettes jointes (dossier /design).
 
-Résister ici, venir d'ailleurs
-VAL D'ENFER
-1939 — 1945
-89
-maquisards inhumés
-36
-restés anonymes
-17
-personnes étrangères identifiées par le Musée
-1956
-inauguration du cimetière
-Le cimetière
-interactif
-Les tombes rouges correspondent aux personnes étrangères identifiées dans les sources. Clique sur une tombe pour ouvrir sa fiche.
+# Stack
+- Vite + React + TypeScript
+- Tailwind CSS + Framer Motion (animations)
+- Leaflet ou MapLibre pour les cartes
+- React Router, react-i18next (FR par défaut, EN)
+- Données en JSON local (/src/data), sans backend
+- Responsive (desktop prioritaire, mobile adapté), accessible (WCAG AA, navigation clavier, alt sur les images)
 
-Toutes
-🇪🇸 Espagne
-🇮🇹 Italie
-🇵🇱 Pologne
-🇷🇺 Russie
-🌍 Nord-Africains
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16
-17
-18
-19
-20
-21
-22
-23
-24
-25
-26
-27
-28
-29
-30
-31
-32
-33
-34
-35
-36
-37
-38
-39
-40
-41
-42
-43
-44
-45
-46
-47
-48
-49
-50
-51
-52
-53
-54
-55
-56
-57
-58
-59
-60
-61
-62
-63
-64
-65
-66
-67
-68
-69
-70
-71
-72
-73
-74
-75
-76
-77
-78
-79
-80
-81
-82
-83
-84
-85
-86
-87
-88
-89
-Ils venaient
-d'ailleurs
-Le mot « étranger » n'est pas toujours simple. Le site distingue notamment les résistants, les victimes de persécution et les situations qui demandent encore des recherches.
+# Direction artistique
+- Thème sombre bleu nuit (#0f1b2d) avec panneaux « papier ancien » (#f1e6d0) aux bords déchirés (SVG mask / clip-path)
+- Titres en police manuscrite (ex. Caveat / Kalam), texte en serif lisible (ex. Lora)
+- Accents : rouge (#b3202e) pour l'onglet actif et les épingles espagnoles, pastilles de couleur par nationalité
+- Photos d'archives en sépia dans des cadres « polaroïd » légèrement inclinés avec ruban adhésif
+- Citations en bandeau « coup de pinceau » noir
+- Illustrations en arrière-plan : paysage du Bugey au coucher du soleil, forêt en silhouette
+- Header avec logo (feuille), baseline « Les tombes qui racontent », menu : Accueil, Le cimetière, Les histoires, La mémoire, Ressources, recherche, drapeaux FR/EN
 
-T.42
-Résistant
-Pierre Krzyzkowsky
-Pologne / famille d’origine polonaise
-14 juin 1944*
-Adolescent de 17 ans, Pierre est présenté comme le fils du docteur Georges Krzyzkowski, médecin à Nantua. Il rejoint le maquis et meurt au combat…
+# Page 1 – « Le cimetière » (/cimetiere)
+Layout 3 colonnes sous un bandeau hero :
+1. Colonne gauche : filtre par nationalité (Tous, Français, Espagnols, Italiens, Polonais, Russes, Afrique du Nord, Inconnus) avec pastille de couleur, compteur par nationalité, encart d'info.
+2. Centre : plan du cimetière en vue illustrée (image avec overlay d'épingles positionnées en %, zoom +/- , pan, bouton « Vue aérienne » qui change de fond, boussole, mini-carte « Voir la situation » en bas à droite). Épingles colorées par nationalité ; au survol : tooltip « Tombe n° X » avec animation ; au clic : sélection (halo doré) et ouverture de la fiche. Le filtre grise/masque les épingles non concernées avec transition.
+3. Colonne droite : fiche de la personne (lien « Retour au plan », nom, drapeau, naissance, décès, n° de tombe, portrait polaroïd), onglets « Son histoire / Documents / Photos / Sources ». L'onglet Histoire est découpé en 4 blocs avec icône : Avant la guerre, En France, La Résistance, La fin, puis une citation.
+- Frise chronologique en bas (Avant 1939 → Après 1945), cliquable : met en avant la section correspondante de la fiche.
+- Exemple de données : José Martínez (Espagnol, né le 12/03/1910 à Valence, mort le 18/08/1944 à Cerdon, tombe n°23).
 
-OUVRIR LA FICHE →
-T.49
-Résistant
-Céleste Trevison
-Italie
-8 avril 1944
-Né à Limana, Céleste Trevison est un antifasciste italien. Il combat du côté républicain pendant la guerre civile espagnole puis arrive en France…
+# Page 2 – « Les histoires » (/histoires/:id)
+Layout 3 zones :
+- Gauche (panneau sombre) : portrait, nom, nationalité, dates, tombe, citation manuscrite, menu (Son parcours / Documents d'archives / Photos / Sources), encart « En bref », bouton « Télécharger sa fiche complète » (génère un PDF avec jsPDF).
+- Centre : grande carte illustrée Espagne → France → Ain avec rose des vents, échelle, légende (Espagne, Arrivée, Internement, Travail forcé, Évasion, Maquis, Combats/Libération, Sépulture ; trait plein = parcours principal, pointillé = fuite). Le tracé est une polyligne SVG animée (stroke-dashoffset) qui se dessine étape par étape ; chaque étape est un marqueur icône coloré avec étiquette (nom + date).
+- Droite (papier ancien) : « Son parcours », liste verticale de 8 étapes numérotées (pastille colorée reliée par une ligne), chacune avec titre, dates, texte et photo d'archive en sépia.
+- Interactions : cliquer une étape dans la liste centre/zoome la carte sur le marqueur et l'anime ; cliquer un marqueur fait défiler la liste jusqu'à l'étape ; bouton « Lecture automatique » qui parcourt les étapes ; ScrollSpy qui synchronise carte et liste.
+- Exemple de données : Joaquim Uroz (Espagnol, 1914–1944, tombe n°12), 8 étapes de la guerre d'Espagne à la sépulture à Cerdon.
 
-OUVRIR LA FICHE →
-T.50
-Parcours à documenter
-Hermenegilde Martin-Paton
-Espagne
-10 avril 1944*
-Il figure parmi les sept Espagnols identifiés par le Musée de la Résistance dans le cimetière. Les sources publiques accessibles donnent encore p…
+# Modèle de données (TypeScript)
+Person { id, name, nationality, birth{date,place}, death{date,place}, graveNumber, portrait, quote, mapPosition{x,y}, story{before,inFrance,resistance,end}, steps: Step[], documents[], photos[], sources[] }
+Step { order, type, title, dateRange, description, coords[lat,lng], image }
+Génère 8 personnes d'exemple (dont José Martínez et Joaquim Uroz) + un script pour en ajouter facilement via JSON.
 
-OUVRIR LA FICHE →
-T.58
-Parcours à documenter
-Manuel Palamino
-Espagne
-12 février 1944
-Manuel Palamino, également relevé comme Villalba Palamino Manuel, est identifié comme Espagnol. Il meurt à Seyssel le 12 février 1944.…
+# Autres pages
+Accueil, La mémoire, Ressources : pages simples au même style, avec recherche globale par nom (autocomplétion) dans le header.
 
-OUVRIR LA FICHE →
-T.59
-Résistant
-Vittoriano Sanchez
-Espagne
-8 mars 1944
-Né en 1925 à Somorrostro, réfugié républicain espagnol, Vittoriano travaille comme bûcheron puis rejoint l’Armée secrète dans le secteur de Belle…
-
-OUVRIR LA FICHE →
-T.60
-Parcours à documenter
-Miguel Saez-Sanchez
-Espagne
-10 avril 1944
-Miguel Saez-Sanchez figure parmi les sept Espagnols identifiés dans le cimetière. Il meurt le 10 avril 1944.…
-
-OUVRIR LA FICHE →
-T.61
-Parcours à documenter
-José Canovas-Larios
-Espagne
-20 juin 1944
-José Canovas-Larios fait partie des Espagnols identifiés parmi les morts du Val d’Enfer. Il meurt à Challes-les-Eaux, en Savoie.…
-
-OUVRIR LA FICHE →
-T.62
-Parcours à documenter
-Jean (Juan) Espinoza-Sayago
-Espagne
-15 juin 1944
-Jean Espinoza-Sayago, aussi relevé sous la forme Juan, est compté parmi les Espagnols identifiés. Il meurt le 15 juin 1944.…
-
-OUVRIR LA FICHE →
-T.68
-Parcours à documenter
-Félix Righetti
-Italie
-14 juillet 1944
-Félix Righetti est identifié comme Italien parmi les personnes étrangères inhumées à Cerd<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>89 tombes — Des histoires</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;700&family=Special+Elite&display=swap');
-:root{--p:#f3e8cc;--c:#fff8e8;--r:#a52b24;--i:#171411;--g:#cdbb8e}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--p);color:var(--i);font-family:'DM Sans',sans-serif;background-image:radial-gradient(#0001 1px,transparent 1px);background-size:8px 8px}a{color:inherit}.wrap{max-width:1150px;margin:auto;padding:0 20px}header{position:sticky;top:0;z-index:20;background:#f3e8ccee;border-bottom:3px solid var(--i);padding:15px 0}.nav{display:flex;justify-content:space-between;align-items:center;gap:15px}.logo{font:25px Anton;text-transform:uppercase}.logo span{color:var(--r)}nav{display:flex;gap:5px;flex-wrap:wrap}nav a{text-decoration:none;font-weight:bold;padding:8px 11px;border:2px solid transparent}nav a:hover{border-color:var(--i);background:var(--c)}
-.hero{padding:70px 0 50px}.heroGrid{display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}.kicker,.stamp{display:inline-block;font-family:'Special Elite';border:2px solid var(--i);padding:7px 10px;background:var(--c);transform:rotate(-2deg)}.kicker{background:var(--r);color:white;border-color:var(--r)}h1{font:clamp(65px,9vw,125px)/.82 Anton;margin:20px 0;text-transform:uppercase}h1 span{display:block;color:var(--r)}.hero p{font-size:19px;line-height:1.55;max-width:650px}.poster{height:410px;border:3px solid var(--i);background:var(--c);box-shadow:8px 8px 0 var(--i);position:relative;overflow:hidden}.sun{position:absolute;width:210px;height:210px;border-radius:50%;background:var(--r);right:35px;top:35px}.mount{position:absolute;bottom:0;left:-5%;width:110%;height:48%;background:var(--i);clip-path:polygon(0 100%,17% 45%,30% 73%,45% 20%,56% 67%,72% 35%,85% 72%,100% 25%,100% 100%)}.tomb{position:absolute;z-index:2;bottom:0;left:43%;width:100px;height:180px;background:var(--p);border:4px solid var(--i);border-radius:50px 50px 0 0}.label{position:absolute;z-index:3;bottom:20px;left:20px;background:var(--c);border:3px solid var(--i);padding:10px;font-weight:bold;transform:rotate(-3deg)}
-section{padding:65px 0}.title{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:25px}.title h2{font:52px/.9 Anton;text-transform:uppercase;margin:0}.title p{max-width:550px;line-height:1.5}.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.fact,.card,.event,.steps{background:var(--c);border:3px solid var(--i);box-shadow:5px 5px 0 var(--i)}.fact{padding:22px;min-height:145px}.fact b{font:55px Anton;color:var(--r);display:block}.fact strong{display:block}
-.box{background:var(--g);border:3px solid var(--i);box-shadow:8px 8px 0 var(--i);padding:20px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filters button{background:var(--c);border:2px solid var(--i);padding:8px 12px;font-weight:bold;cursor:pointer}.filters button.active,.filters button:hover{background:var(--r);color:#fff}.cem{display:grid;grid-template-columns:repeat(12,1fr);gap:7px;padding:25px;background:#c4b184}.grave{height:72px;background:#eadfc4;border:2px solid var(--i);display:grid;place-items:center;font:22px Anton;cursor:pointer;position:relative}.grave:hover{transform:translateY(-4px);box-shadow:4px 4px var(--i)}.grave.f{background:#fff0d7;border-color:var(--r)}.grave.f:after{content:'ÉTR.';position:absolute;right:3px;top:2px;font:8px DM Sans;color:var(--r)}.grave.hide{display:none}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{padding:18px;cursor:pointer}.top{display:flex;justify-content:space-between;gap:8px}.num{font:29px Anton;color:var(--r)}.badge{border:2px solid var(--i);padding:4px 6px;font-size:10px;font-weight:bold;text-transform:uppercase}.card h3{font:28px/1 Anton;text-transform:uppercase;margin:15px 0 5px}.country{font-family:'Special Elite';margin-bottom:12px}.card p{font-size:14px;line-height:1.45}.open{color:var(--r);font-weight:bold;margin-top:15px}
-.journey{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px}.map{min-height:430px;border:3px solid var(--i);box-shadow:8px 8px var(--i);background:#d9d0b1;position:relative;overflow:hidden}.land{position:absolute;inset:0;background:#c6b47e;clip-path:polygon(15% 0,100% 0,100% 100%,55% 100%,48% 82%,35% 75%,40% 58%,25% 50%,30% 30%,10% 20%)}.route{position:absolute;left:17%;top:70%;width:68%;height:4px;background:var(--r);transform:rotate(-29deg);transform-origin:left}.pin{position:absolute;width:17px;height:17px;background:var(--r);border:3px solid var(--i);border-radius:50%}.pin label{position:absolute;left:-10px;top:22px;background:var(--c);border:2px solid var(--i);padding:4px 6px;font-size:10px;font-weight:bold;white-space:nowrap}.p1{left:18%;top:70%}.p2{left:36%;top:57%}.p3{left:52%;top:44%}.p4{left:68%;top:31%}.p5{left:80%;top:18%}.steps{padding:20px}.step{display:grid;grid-template-columns:45px 1fr;gap:12px;padding:15px 0;border-bottom:2px dashed #0004}.step:last-child{border:0}.step b{font:28px Anton;color:var(--r)}.step h3{margin:0 0 4px}.step p{margin:0;line-height:1.45;font-size:14px}
-.timeline{border-left:5px solid var(--r);padding-left:25px;margin-left:15px}.event{padding:16px;margin-bottom:28px;position:relative}.event:before{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:var(--r);border:3px solid var(--i);left:-37px;top:18px}.event b{font:31px Anton;color:var(--r)}.event p{line-height:1.45;margin:5px 0}.sources{background:var(--i);color:var(--c)}.sources h2{color:var(--c)}.sourceGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.source{border:2px solid #fff5;padding:15px}.source a:hover{color:#fff}
-.modal{position:fixed;inset:0;background:#171411dd;z-index:50;display:none;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.modalCard{background:var(--p);border:4px solid var(--i);box-shadow:10px 10px #000;max-width:900px;max-height:90vh;overflow:auto;padding:28px;position:relative}.close{position:absolute;right:12px;top:10px;background:var(--r);color:#fff;border:3px solid var(--i);width:42px;height:42px;font-size:25px;font-weight:bold}.modal h2{font:56px/.9 Anton;text-transform:uppercase;margin:8px 55px 7px 0}.modalCountry{font:18px 'Special Elite'}.modalGrid{display:grid;grid-template-columns:.65fr 1.35fr;gap:22px;margin-top:22px}.portrait{min-height:260px;border:3px solid var(--i);background:#c6b184;display:grid;place-items:center;font:65px Anton;color:#fff}.modalText{line-height:1.55}.notice{border-left:6px solid var(--r);background:#a52b2411;padding:12px;margin-top:15px}.msources{font-size:13px;margin-top:18px}
-footer{border-top:3px solid var(--i);padding:25px 0;font-size:13px}
-@media(max-width:850px){.heroGrid,.journey,.modalGrid{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}.cards{grid-template-columns:1fr 1fr}.cem{grid-template-columns:repeat(6,1fr)}.sourceGrid{grid-template-columns:1fr}}@media(max-width:560px){header{position:static}.nav{flex-direction:column;align-items:flex-start}.title{display:block}.title h2{font-size:43px;margin-bottom:12px}.facts,.cards{grid-template-columns:1fr}.cem{grid-template-columns:repeat(4,1fr);padding:12px}.grave{height:62px}}
-</style></head><body>
-<header><div class="wrap nav"><div class="logo">89 tombes <span>•</span> des histoires</div><nav><a href="#cimetiere">Cimetière</a><a href="#etrangers">Étrangers</a><a href="#parcours">Parcours</a><a href="#memoire">Mémoire</a></nav></div></header>
-<section class="hero"><div class="wrap heroGrid"><div><span class="kicker">CERDON — VAL D'ENFER — AIN</span><h1>89 tombes.<span>Des histoires.</span></h1><p>Au Val d'Enfer, 89 maquisards reposent dans un même lieu. Parmi eux, des personnes venues d'ailleurs. Ce site leur redonne une place, un parcours et une histoire.</p><span class="stamp">Résister ici, venir d'ailleurs</span></div><div class="poster"><div class="sun"></div><div class="mount"></div><div class="tomb"></div><div class="label">VAL D'ENFER<br>1939 — 1945</div></div></div></section>
-<section><div class="wrap facts"><div class="fact"><b>89</b><strong>maquisards inhumés</strong></div><div class="fact"><b>36</b><strong>restés anonymes</strong></div><div class="fact"><b>17</b><strong>personnes étrangères identifiées par le Musée</strong></div><div class="fact"><b>1956</b><strong>inauguration du cimetière</strong></div></div></section>
-<section id="cimetiere"><div class="wrap"><div class="title"><h2>Le cimetière<br>interactif</h2><p>Les tombes rouges correspondent aux personnes étrangères identifiées dans les sources. Clique sur une tombe pour ouvrir sa fiche.</p></div><div class="box"><div class="filters"><button class="active" data-filter="all">Toutes</button><button data-filter="espagne">🇪🇸 Espagne</button><button data-filter="italie">🇮🇹 Italie</button><button data-filter="pologne">🇵🇱 Pologne</button><button data-filter="russie">🇷🇺 Russie</button><button data-filter="nord">🌍 Nord-Africains</button></div><div class="cem" id="cem"></div></div></div></section>
-<section id="etrangers"><div class="wrap"><div class="title"><h2>Ils venaient<br>d'ailleurs</h2><p>Le mot « étranger » n'est pas toujours simple. Le site distingue notamment les résistants, les victimes de persécution et les situations qui demandent encore des recherches.</p></div><div class="cards" id="cards"></div></div></section>
-<section id="parcours"><div class="wrap"><div class="title"><h2>Un parcours<br>ne tient pas dans une tombe</h2><p>Pour plusieurs d'entre eux, l'histoire commence bien avant l'Ain : guerre civile, exil, camps, travail ou engagement clandestin.</p></div><div class="journey"><div class="map"><div class="land"></div><div class="route"></div><div class="pin p1"><label>Espagne</label></div><div class="pin p2"><label>Exil</label></div><div class="pin p3"><label>Camps / travail</label></div><div class="pin p4"><label>Ain</label></div><div class="pin p5"><label>Cerdon</label></div></div><div class="steps"><div class="step"><b>01</b><div><h3>Avant la Résistance</h3><p>Certains ont connu la guerre civile espagnole, le fascisme ou l'exil.</p></div></div><div class="step"><b>02</b><div><h3>Arriver en France</h3><p>L'exil s'accompagne parfois de camps, de travail et de précarité.</p></div></div><div class="step"><b>03</b><div><h3>Entrer dans la clandestinité</h3><p>Dans l'Ain, certains rejoignent des groupes de maquisards ou l'Armée secrète.</p></div></div><div class="step"><b>04</b><div><h3>Résister</h3><p>Sabotage, armes, renseignements et combats prennent des formes différentes.</p></div></div><div class="step"><b>05</b><div><h3>Être mémorisé</h3><p>Après la guerre, le Val d'Enfer devient un lieu de mémoire commun.</p></div></div></div></div></div></section>
-<section id="memoire"><div class="wrap"><div class="title"><h2>La mémoire<br>se construit</h2><p>Le cimetière raconte aussi la manière dont les morts des maquis ont été commémorés.</p></div><div class="timeline"><div class="event"><b>1945</b><p>Décision de créer un monument aux morts des maquis de l'Ain.</p></div><div class="event"><b>1949</b><p>Première pierre posée le 26 août.</p></div><div class="event"><b>1951</b><p>Inauguration du monument le 29 juillet.</p></div><div class="event"><b>1954</b><p>Un maquisard inconnu est inhumé au pied de la statue le 29 mai.</p></div><div class="event"><b>1956</b><p>Inauguration du cimetière le 24 juin en présence du général de Gaulle.</p></div><div class="event"><b>1968</b><p>Le cosmonaute soviétique German Titov vient se recueillir sur la tombe d'Ivan Tchernov.</p></div></div></div></section>
-<section class="sources"><div class="wrap"><div class="title"><h2>Nos sources</h2><p>Les données sont volontairement accompagnées de réserves lorsque les sources divergent ou restent incomplètes.</p></div><div class="sourceGrid"><div class="source"><b>Liste des inhumés — Maquis de l'Ain</b><br><a href="https://www.maquisdelain.org/docs/cimetiere_maquis1.pdf" target="_blank">Document original →</a></div><div class="source"><b>Musée de la Résistance en ligne — Cerdon</b><br><a href="https://www.museedelaresistanceenligne.org/media3994-Inauguration-du-cimetiere-des-maquisards-du-Val-denfer" target="_blank">Notice →</a></div><div class="source"><b>Patrimoine(s) de l'Ain — Cerdon</b><br><a href="https://patrimoines.ain.fr/n/monument-departemental-aux-maquis-de-l-ain-et-du-haut-jura-a-cerdon/n%3A385" target="_blank">Ressource →</a></div><div class="source"><b>Fondation de la Résistance — CNRD 2026-2027</b><br><a href="https://www.fondationresistance.org/la-fondation/nos-activites/actualites/cnrd-2026-2027-les-etrangers-dans-la-resistance-1940-1945/" target="_blank">Cadre du concours →</a></div></div></div></section>
-<footer><div class="wrap">Projet collectif — CNRD 2026–2027 · « Les étrangers dans la Résistance (1940–1945) » · Cerdon, Ain</div></footer>
-<div class="modal" id="modal"><div class="modalCard"><button class="close" onclick="closeM()">×</button><div id="mk"></div><h2 id="mn"></h2><div class="modalCountry" id="mc"></div><div class="modalGrid"><div class="portrait" id="mp"></div><div class="modalText"><div id="mt"></div><div class="notice" id="mz"></div><div class="msources" id="ms"></div></div></div></div></div>
-<script>
-const P=[
-[42,'Pierre Krzyzkowsky','Pologne / famille d’origine polonaise','pologne','Résistant','14 juin 1944*','Adolescent de 17 ans, Pierre est présenté comme le fils du docteur Georges Krzyzkowski, médecin à Nantua. Il rejoint le maquis et meurt au combat à Fort-l’Écluse.','⚠️ Date à vérifier : certaines sources indiquent le 14 juin 1944, tandis que la liste des inhumés indique le 30 juin.','Liste des inhumés ; Archives Ouvertes de l’Université de Genève ; MemorialGenWeb.'],
-[49,'Céleste Trevison','Italie','italie','Résistant','8 avril 1944','Né à Limana, Céleste Trevison est un antifasciste italien. Il combat du côté républicain pendant la guerre civile espagnole puis arrive en France après la chute de la Catalogne. Les sources familiales et mémorielles indiquent ensuite un engagement dans la Résistance dans l’Ain.','Son parcours avant l’Ain comporte encore des éléments à documenter par archives.','Antifascisti in Spagna ; Liste des inhumés ; MemorialGenWeb.'],
-[50,'Hermenegilde Martin-Paton','Espagne','espagne','Parcours à documenter','10 avril 1944*','Il figure parmi les sept Espagnols identifiés par le Musée de la Résistance dans le cimetière. Les sources publiques accessibles donnent encore peu d’éléments biographiques.','⚠️ Date divergente : 10 avril 1944 dans la liste des inhumés ; 10 août dans un autre relevé.','Liste des inhumés ; Musée de la Résistance ; MemorialGenWeb.'],
-[58,'Manuel Palamino','Espagne','espagne','Parcours à documenter','12 février 1944','Manuel Palamino, également relevé comme Villalba Palamino Manuel, est identifié comme Espagnol. Il meurt à Seyssel le 12 février 1944.','Les sources accessibles ne permettent pas encore de reconstituer son parcours complet.','Liste des inhumés ; MemorialGenWeb ; Mémoire des Hommes / GénéaFrance.'],
-[59,'Vittoriano Sanchez','Espagne','espagne','Résistant','8 mars 1944','Né en 1925 à Somorrostro, réfugié républicain espagnol, Vittoriano travaille comme bûcheron puis rejoint l’Armée secrète dans le secteur de Bellegarde. Le 8 mars 1944, son groupe part récupérer des armes parachutées. Il est encerclé à la ferme des Lades à Billiat et tué avec plusieurs camarades.','Tombe 59 au Val d’Enfer.','AJPN ; MemorialGenWeb ; Liste des inhumés.'],
-[60,'Miguel Saez-Sanchez','Espagne','espagne','Parcours à documenter','10 avril 1944','Miguel Saez-Sanchez figure parmi les sept Espagnols identifiés dans le cimetière. Il meurt le 10 avril 1944.','Profil à compléter par des recherches d’archives nominatives.','Liste des inhumés ; Musée de la Résistance ; MemorialGenWeb.'],
-[61,'José Canovas-Larios','Espagne','espagne','Parcours à documenter','20 juin 1944','José Canovas-Larios fait partie des Espagnols identifiés parmi les morts du Val d’Enfer. Il meurt à Challes-les-Eaux, en Savoie.','Les sources publiques consultées ne permettent pas encore de reconstituer son parcours avec certitude.','Liste des inhumés ; MemorialGenWeb ; Musée de la Résistance.'],
-[62,'Jean (Juan) Espinoza-Sayago','Espagne','espagne','Parcours à documenter','15 juin 1944','Jean Espinoza-Sayago, aussi relevé sous la forme Juan, est compté parmi les Espagnols identifiés. Il meurt le 15 juin 1944.','Variation d’état civil : Jean / Juan.','Liste des inhumés ; MemorialGenWeb ; Musée de la Résistance.'],
-[68,'Félix Righetti','Italie','italie','Parcours à documenter','14 juillet 1944','Félix Righetti est identifié comme Italien parmi les personnes étrangères inhumées à Cerdon. Il meurt le 14 juillet 1944.','Profil biographique encore à documenter.','Liste des inhumés ; Musée de la Résistance ; MemorialGenWeb.'],
-[71,'Louis Krzyzkowski','Né à Poznań — Pologne actuelle','pologne','Victime de persécution','29 juin 1944','Louis Krzyzkowski est enterré à Cerdon mais ne doit pas être présenté comme résistant. Né à Poznań en 1898, il est exécuté par la Milice française à Rillieux le 29 juin 1944 avec plusieurs hommes juifs.','⚠️ Victime de persécution : une source précise qu’il ne semble pas avoir eu d’activité résistante.','Notice sur Louis Krzyzkowski ; étude sur les exécutions de Rillieux ; Liste des inhumés.'],
-[72,'Ivan Tchernov','Russie / URSS','russie','Résistant','14 juin 1944','Né en 1919 à Volgograd, Ivan Tchernov est tué le 14 juin 1944 lors d’une attaque contre un train blindé au Moulin des Ponts. En 1968, le cosmonaute soviétique German Titov vient se recueillir sur sa tombe.','Une histoire de résistance et de mémoire internationale.','Musée de la Résistance ; Maquis de l’Ain ; SHD GR 16 P 563895.'],
-[74,'Abdallah-Ben-Mohammed','Nord-Africain — statut à préciser','nord','Catégorie à questionner','1 septembre 1944','Il figure parmi les cinq Nord-Africains identifiés par le Musée de la Résistance. Il meurt le 1er septembre 1944.','⚠️ Le cadre du CNRD demande de questionner la catégorie d’« étranger » pour les personnes issues des territoires coloniaux.','Liste des inhumés ; Musée de la Résistance ; MemorialGenWeb ; cadrage CNRD.'],
-[75,'Ben Mouloud Ben Barbache','Nord-Africain — statut à préciser','nord','Catégorie à questionner','6 juillet 1944','Il figure parmi les cinq Nord-Africains identifiés. Il meurt à Champagne, dans l’Ain, le 6 juillet 1944.','Nationalité et statut administratif à documenter.','Liste des inhumés ; Musée de la Résistance ; MemorialGenWeb.'],
-[76,'Khalifa Ben Mohamed Ben Larbi','Nord-Africain — statut à préciser','nord','Catégorie à questionner','6 juillet 1944','Il figure parmi les cinq Nord-Africains identifiés. Il meurt à Champagne le 6 juillet 1944.','Ne pas attribuer une nationalité précise sans document d’archive.','Liste des inhumés ; Musée de la Résistance ; MemorialGenWeb.'],
-[77,'Souli Ammar Ben Belkacem','Nord-Africain — statut à préciser','nord','Catégorie à questionner','6 juillet 1944','Il figure parmi les cinq Nord-Africains identifiés. Il meurt à Champagne le 6 juillet 1944.','Son origine précise et son statut doivent être établis par les archives.','Liste des inhumés ; Musée de la Résistance ; MemorialGenWeb.'],
-[78,'Ali Bensaidi','Nord-Africain — statut à préciser','nord','Catégorie à questionner','1 septembre 1944','Il est le cinquième Nord-Africain identifié dans le cimetière. Il meurt à Châtillon-sur-Chalaronne le 1er septembre 1944.','À approfondir : identité complète, nationalité, statut juridique et rôle.','Liste des inhumés ; Musée de la Résistance ; MemorialGenWeb.'],
-[82,'Miguel Ramos','Espagne','espagne','Parcours à documenter','1 septembre 1944','Miguel Ramos est identifié comme Espagnol parmi les personnes étrangères du Val d’Enfer. Il meurt à Saint-André-d’Huiriat dans l’Ain le 1er septembre 1944.','Profil biographique à compléter.','Liste des inhumés ; Musée de la Résistance ; MemorialGenWeb.']];
-const byN=new Map(P.map(x=>[x[0],x]));
-function draw(filter='all'){const c=document.getElementById('cem');c.innerHTML='';for(let n=1;n<=89;n++){let p=byN.get(n),d=document.createElement('div');d.className='grave '+(p?'f':'')+((filter!='all'&&(!p||p[3]!=filter))?' hide':'');d.textContent=n;if(p){d.title=p[1];d.onclick=()=>openM(p)}c.appendChild(d)}}
-function cards(){document.getElementById('cards').innerHTML=P.map(p=>`<article class="card" onclick="openM(byN.get(${p[0]}))"><div class="top"><span class="num">T.${p[0]}</span><span class="badge">${p[4]}</span></div><h3>${p[1]}</h3><div class="country">${p[2]}</div><p><b>${p[5]}</b><br>${p[6].slice(0,145)}…</p><div class="open">OUVRIR LA FICHE →</div></article>`).join('')}
-function openM(p){document.getElementById('mk').textContent=`Tombe ${p[0]} · ${p[4]}`;document.getElementById('mn').textContent=p[1];document.getElementById('mc').textContent=p[2]+' · '+p[5];document.getElementById('mp').textContent=p[1].split(' ').map(x=>x[0]).join('').slice(0,3);document.getElementById('mt').textContent=p[6];document.getElementById('mz').textContent=p[7];document.getElementById('ms').innerHTML='<b>Sources :</b> '+p[8];document.getElementById('modal').classList.add('show')}
-function closeM(){document.getElementById('modal').classList.remove('show')}document.getElementById('modal').onclick=e=>{if(e.target.id==='modal')closeM()};document.onkeydown=e=>{if(e.key==='Escape')closeM()};document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('active'));b.classList.add('active');draw(b.dataset.filter)});draw();cards();
-</script></body></html>
-on. Il meurt le 14 juillet 1944.…
-
-OUVRIR LA FICHE →
-T.71
-Victime de persécution
-Louis Krzyzkowski
-Né à Poznań — Pologne actuelle
-29 juin 1944
-Louis Krzyzkowski est enterré à Cerdon mais ne doit pas être présenté comme résistant. Né à Poznań en 1898, il est exécuté par la Milice français…
-
-OUVRIR LA FICHE →
-T.72
-Résistant
-Ivan Tchernov
-Russie / URSS
-14 juin 1944
-Né en 1919 à Volgograd, Ivan Tchernov est tué le 14 juin 1944 lors d’une attaque contre un train blindé au Moulin des Ponts. En 1968, le cosmonau…
-
-OUVRIR LA FICHE →
-T.74
-Catégorie à questionner
-Abdallah-Ben-Mohammed
-Nord-Africain — statut à préciser
-1 septembre 1944
-Il figure parmi les cinq Nord-Africains identifiés par le Musée de la Résistance. Il meurt le 1er septembre 1944.…
-
-OUVRIR LA FICHE →
-T.75
-Catégorie à questionner
-Ben Mouloud Ben Barbache
-Nord-Africain — statut à préciser
-6 juillet 1944
-Il figure parmi les cinq Nord-Africains identifiés. Il meurt à Champagne, dans l’Ain, le 6 juillet 1944.…
-
-OUVRIR LA FICHE →
-T.76
-Catégorie à questionner
-Khalifa Ben Mohamed Ben Larbi
-Nord-Africain — statut à préciser
-6 juillet 1944
-Il figure parmi les cinq Nord-Africains identifiés. Il meurt à Champagne le 6 juillet 1944.…
-
-OUVRIR LA FICHE →
-T.77
-Catégorie à questionner
-Souli Ammar Ben Belkacem
-Nord-Africain — statut à préciser
-6 juillet 1944
-Il figure parmi les cinq Nord-Africains identifiés. Il meurt à Champagne le 6 juillet 1944.…
-
-OUVRIR LA FICHE →
-T.78
-Catégorie à questionner
-Ali Bensaidi
-Nord-Africain — statut à préciser
-1 septembre 1944
-Il est le cinquième Nord-Africain identifié dans le cimetière. Il meurt à Châtillon-sur-Chalaronne le 1er septembre 1944.…
-
-OUVRIR LA FICHE →
-T.82
-Parcours à documenter
-Miguel Ramos
-Espagne
-1 septembre 1944
-Miguel Ramos est identifié comme Espagnol parmi les personnes étrangères du Val d’Enfer. Il meurt à Saint-André-d’Huiriat dans l’Ain le 1er septe…
-
-OUVRIR LA FICHE →
-Un parcours
-ne tient pas dans une tombe
-Pour plusieurs d'entre eux, l'histoire commence bien avant l'Ain : guerre civile, exil, camps, travail ou engagement clandestin.
-
-EspagneExilCamps / travailAinCerdon
-01
-Avant la Résistance
-Certains ont connu la guerre civile espagnole, le fascisme ou l'exil.
-
-02
-Arriver en France
-L'exil s'accompagne parfois de camps, de travail et de précarité.
-
-03
-Entrer dans la clandestinité
-Dans l'Ain, certains rejoignent des groupes de maquisards ou l'Armée secrète.
-
-04
-Résister
-Sabotage, armes, renseignements et combats prennent des formes différentes.
-
-05
-Être mémorisé
-Après la guerre, le Val d'Enfer devient un lieu de mémoire commun.
-
-La mémoire
-se construit
-Le cimetière raconte aussi la manière dont les morts des maquis ont été commémorés.
-
-1945
-Décision de créer un monument aux morts des maquis de l'Ain.
-
-1949
-Première pierre posée le 26 août.
-
-1951
-Inauguration du monument le 29 juillet.
-
-1954
-Un maquisard inconnu est inhumé au pied de la statue le 29 mai.
-
-1956
-Inauguration du cimetière le 24 juin en présence du général de Gaulle.
-
-1968
-Le cosmonaute soviétique German Titov vient se recueillir sur la tombe d'Ivan Tchernov.
-
-Nos sources
-Les données sont volontairement accompagnées de réserves lorsque les sources divergent ou restent incomplètes.
-
-Liste des inhumés — Maquis de l'Ain
-Document original →
-Musée de la Résistance en ligne — Cerdon
-Notice →
-Patrimoine(s) de l'Ain — Cerdon
-Ressource →
-Fondation de la Résistance — CNRD 2026-2027
-Cadre du concours →
-Projet collectif — CNRD 2026–2027 · « Les étrangers dans la Résistance (1940–1945) » · Cerdon, Ain
+# Livrables
+- Code propre, composants réutilisables (MapPlan, NationalityFilter, PersonCard, Timeline, RouteMap, StepList, PaperPanel)
+- README avec instructions d'installation et de déploiement sur GitHub Pages (workflow GitHub Actions)
+- Images placeholders dans /public/assets, faciles à remplacer par les vraies illustrations
+- Performance : lazy loading des images, Lighthouse > 90
