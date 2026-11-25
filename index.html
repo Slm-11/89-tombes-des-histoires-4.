@@ -1,49 +1,51 @@
-# Objectif
-Crée un site web interactif en français (avec bascule EN) nommé « Cerdon – Les tombes qui racontent » : un mémorial numérique du cimetière militaire de Cerdon (Ain) présentant 89 tombes de résistants de différentes nationalités. Le rendu doit reproduire fidèlement la direction artistique des deux maquettes jointes (dossier /design).
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cerdon – Les tombes qui racontent</title>
+  <meta name="description" content="Mémorial numérique du cimetière de Cerdon (Ain) : 89 tombes, des résistants venus d’ailleurs. Cliquez sur une tombe pour découvrir leur histoire.">
+  <link rel="icon" href="assets/logo-feuille.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#app">Aller au contenu</a>
 
-# Stack
-- Vite + React + TypeScript
-- Tailwind CSS + Framer Motion (animations)
-- Leaflet ou MapLibre pour les cartes
-- React Router, react-i18next (FR par défaut, EN)
-- Données en JSON local (/src/data), sans backend
-- Responsive (desktop prioritaire, mobile adapté), accessible (WCAG AA, navigation clavier, alt sur les images)
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="Cerdon – Les tombes qui racontent">
+      <img src="assets/logo-feuille.svg" alt="" width="56" height="56">
+      <span class="brand-text">
+        <span class="brand-title">Cerdon</span>
+        <span class="brand-sub" data-i18n="tagline">Les tombes qui racontent</span>
+      </span>
+    </a>
 
-# Direction artistique
-- Thème sombre bleu nuit (#0f1b2d) avec panneaux « papier ancien » (#f1e6d0) aux bords déchirés (SVG mask / clip-path)
-- Titres en police manuscrite (ex. Caveat / Kalam), texte en serif lisible (ex. Lora)
-- Accents : rouge (#b3202e) pour l'onglet actif et les épingles espagnoles, pastilles de couleur par nationalité
-- Photos d'archives en sépia dans des cadres « polaroïd » légèrement inclinés avec ruban adhésif
-- Citations en bandeau « coup de pinceau » noir
-- Illustrations en arrière-plan : paysage du Bugey au coucher du soleil, forêt en silhouette
-- Header avec logo (feuille), baseline « Les tombes qui racontent », menu : Accueil, Le cimetière, Les histoires, La mémoire, Ressources, recherche, drapeaux FR/EN
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="#accueil"    data-route="accueil"><i aria-hidden="true">⌂</i><span data-i18n="nav.home">Accueil</span></a>
+      <a href="#cimetiere"  data-route="cimetiere"><i aria-hidden="true">⌖</i><span data-i18n="nav.cemetery">Le cimetière</span></a>
+      <a href="#parcours"   data-route="parcours"><i aria-hidden="true">📖</i><span data-i18n="nav.stories">Les histoires</span></a>
+      <a href="#memoire"    data-route="memoire"><i aria-hidden="true">🏛</i><span data-i18n="nav.memory">La mémoire</span></a>
+      <a href="#ressources" data-route="ressources"><i aria-hidden="true">🗎</i><span data-i18n="nav.resources">Ressources</span></a>
+    </nav>
 
-# Page 1 – « Le cimetière » (/cimetiere)
-Layout 3 colonnes sous un bandeau hero :
-1. Colonne gauche : filtre par nationalité (Tous, Français, Espagnols, Italiens, Polonais, Russes, Afrique du Nord, Inconnus) avec pastille de couleur, compteur par nationalité, encart d'info.
-2. Centre : plan du cimetière en vue illustrée (image avec overlay d'épingles positionnées en %, zoom +/- , pan, bouton « Vue aérienne » qui change de fond, boussole, mini-carte « Voir la situation » en bas à droite). Épingles colorées par nationalité ; au survol : tooltip « Tombe n° X » avec animation ; au clic : sélection (halo doré) et ouverture de la fiche. Le filtre grise/masque les épingles non concernées avec transition.
-3. Colonne droite : fiche de la personne (lien « Retour au plan », nom, drapeau, naissance, décès, n° de tombe, portrait polaroïd), onglets « Son histoire / Documents / Photos / Sources ». L'onglet Histoire est découpé en 4 blocs avec icône : Avant la guerre, En France, La Résistance, La fin, puis une citation.
-- Frise chronologique en bas (Avant 1939 → Après 1945), cliquable : met en avant la section correspondante de la fiche.
-- Exemple de données : José Martínez (Espagnol, né le 12/03/1910 à Valence, mort le 18/08/1944 à Cerdon, tombe n°23).
+    <div class="header-tools">
+      <div class="search" role="search">
+        <input id="search" type="search" autocomplete="off" placeholder="Rechercher un nom…" data-i18n-ph="search" aria-label="Rechercher un nom" aria-controls="search-results" aria-expanded="false">
+        <button type="button" id="search-btn" aria-label="Rechercher">🔍</button>
+        <ul id="search-results" role="listbox" hidden></ul>
+      </div>
+      <button class="lang" id="lang-fr" type="button" aria-label="Français" title="Français"><span class="flag-fr"></span></button>
+      <button class="lang" id="lang-en" type="button" aria-label="English" title="English"><span class="flag-uk"></span></button>
+    </div>
+  </header>
 
-# Page 2 – « Les histoires » (/histoires/:id)
-Layout 3 zones :
-- Gauche (panneau sombre) : portrait, nom, nationalité, dates, tombe, citation manuscrite, menu (Son parcours / Documents d'archives / Photos / Sources), encart « En bref », bouton « Télécharger sa fiche complète » (génère un PDF avec jsPDF).
-- Centre : grande carte illustrée Espagne → France → Ain avec rose des vents, échelle, légende (Espagne, Arrivée, Internement, Travail forcé, Évasion, Maquis, Combats/Libération, Sépulture ; trait plein = parcours principal, pointillé = fuite). Le tracé est une polyligne SVG animée (stroke-dashoffset) qui se dessine étape par étape ; chaque étape est un marqueur icône coloré avec étiquette (nom + date).
-- Droite (papier ancien) : « Son parcours », liste verticale de 8 étapes numérotées (pastille colorée reliée par une ligne), chacune avec titre, dates, texte et photo d'archive en sépia.
-- Interactions : cliquer une étape dans la liste centre/zoome la carte sur le marqueur et l'anime ; cliquer un marqueur fait défiler la liste jusqu'à l'étape ; bouton « Lecture automatique » qui parcourt les étapes ; ScrollSpy qui synchronise carte et liste.
-- Exemple de données : Joaquim Uroz (Espagnol, 1914–1944, tombe n°12), 8 étapes de la guerre d'Espagne à la sépulture à Cerdon.
+  <main id="app" tabindex="-1"></main>
 
-# Modèle de données (TypeScript)
-Person { id, name, nationality, birth{date,place}, death{date,place}, graveNumber, portrait, quote, mapPosition{x,y}, story{before,inFrance,resistance,end}, steps: Step[], documents[], photos[], sources[] }
-Step { order, type, title, dateRange, description, coords[lat,lng], image }
-Génère 8 personnes d'exemple (dont José Martínez et Joaquim Uroz) + un script pour en ajouter facilement via JSON.
-
-# Autres pages
-Accueil, La mémoire, Ressources : pages simples au même style, avec recherche globale par nom (autocomplétion) dans le header.
-
-# Livrables
-- Code propre, composants réutilisables (MapPlan, NationalityFilter, PersonCard, Timeline, RouteMap, StepList, PaperPanel)
-- README avec instructions d'installation et de déploiement sur GitHub Pages (workflow GitHub Actions)
-- Images placeholders dans /public/assets, faciles à remplacer par les vraies illustrations
-- Performance : lazy loading des images, Lighthouse > 90
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
