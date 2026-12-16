@@ -92,8 +92,9 @@ function applyTorn(root = document) {
 const silhouette = `<svg viewBox="0 0 100 110" aria-hidden="true"><circle cx="50" cy="36" r="20" fill="#e9dcc0"/><path d="M12 108c2-30 18-44 38-44s36 14 38 44z" fill="#e9dcc0"/></svg>`;
 const phHTML = (label = '') => `<div class="ph" role="img" aria-label="${esc(label)}">${silhouette}</div>`;
 /* <img> avec repli automatique sur le placeholder si le fichier n'existe pas */
-const imgHTML = (src, alt) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.outerHTML=window.__ph(this.alt)">`;
-window.__ph = alt => phHTML(alt);
+const imgHTML = (src, alt) => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">`;
+/* repli automatique : une image introuvable est remplacée par la silhouette */
+document.addEventListener('error', e => { const el = e.target; if (el && el.tagName === 'IMG' && el.closest('#app')) el.outerHTML = phHTML(el.alt); }, true);
 
 /* ---------- Scène illustrée (bandeau du haut) ---------- */
 function heroScene(h = 210) {
